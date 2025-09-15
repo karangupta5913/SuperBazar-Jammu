@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thank You — Super Bazar Jammu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .animate-fadeIn { animation: fadeIn 1s ease forwards; }
+  .animate-fadeInDown { animation: fadeInDown 1s ease forwards; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes fadeInDown { from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-green-600 text-white shadow-md p-4 text-center">
+  <h1 class="text-3xl font-bold">Super Bazar Jammu</h1>
+</header>
+
+<main class="flex flex-col items-center justify-center min-h-[60vh] py-12 animate-fadeInDown">
+  <h2 class="text-4xl font-bold text-green-700 mb-4">Thank You for Your Order!</h2>
+  <p class="text-gray-700 mb-6 text-center">Your order has been received. You will receive a confirmation email shortly.</p>
+  <a href="index.html" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-500 transition transform hover:scale-105">Back to Home</a>
+</main>
+
+<footer class="bg-gradient-to-r from-green-700 to-green-500 text-white py-8 mt-12 text-center">
+  <p>© <span id="year-thankyou"></span> Super Bazar Jammu — All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year-thankyou").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shop — Super Bazar Jammu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  #toast { transition: opacity 0.5s ease, transform 0.3s ease; opacity:0; transform: translateY(20px); }
+  #toast.show { opacity:1; transform: translateY(0); }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Header -->
+<header class="bg-green-600 text-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto flex justify-between items-center p-4">
+    <a href="index.html" class="text-2xl font-bold">Super Bazar Jammu</a>
+    <nav class="space-x-6 flex items-center">
+      <a href="index.html" class="hover:text-yellow-300">Home</a>
+      <a href="shop.html" class="hover:text-yellow-300">Shop</a>
+      <a href="cart.html" class="hover:text-yellow-300 relative">
+        🛒 Cart
+        <span id="cart-count" class="absolute -top-2 -right-4 bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </a>
+      <a href="checkout.html" class="hover:text-yellow-300">Checkout</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container mx-auto py-12">
+  <h1 class="text-4xl font-bold text-center text-green-700 mb-12">Our Products</h1>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- Basmati Rice -->
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+      <img src="https://via.placeholder.com/400?text=Basmati+Rice" alt="Basmati Rice" class="w-full h-56 object-cover"/>
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-2">Basmati Rice (5kg)</h2>
+        <p class="text-green-600 font-bold mb-4">₹500</p>
+        <a href="product.html?id=rice" class="block bg-green-600 text-white text-center py-2 rounded-lg hover:bg-green-500 transition mb-2">View Details</a>
+        <button class="add-to-cart w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-400 transition transform hover:scale-105" data-name="Basmati Rice (5kg)" data-price="500">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Sunflower Oil -->
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+      <img src="https://via.placeholder.com/400?text=Sunflower+Oil" alt="Sunflower Oil" class="w-full h-56 object-cover"/>
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-2">Sunflower Oil (1L)</h2>
+        <p class="text-green-600 font-bold mb-4">₹150</p>
+        <a href="product.html?id=oil" class="block bg-green-600 text-white text-center py-2 rounded-lg hover:bg-green-500 transition mb-2">View Details</a>
+        <button class="add-to-cart w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-400 transition transform hover:scale-105" data-name="Sunflower Oil (1L)" data-price="150">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Sugar -->
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+      <img src="https://via.placeholder.com/400?text=Sugar" alt="Sugar" class="w-full h-56 object-cover"/>
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-2">Sugar (5kg)</h2>
+        <p class="text-green-600 font-bold mb-4">₹250</p>
+        <a href="product.html?id=sugar" class="block bg-green-600 text-white text-center py-2 rounded-lg hover:bg-green-500 transition mb-2">View Details</a>
+        <button class="add-to-cart w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-400 transition transform hover:scale-105" data-name="Sugar (5kg)" data-price="250">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast" class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">✅ Added to cart!</div>
+
+<footer class="bg-gradient-to-r from-green-700 to-green-500 text-white py-8 mt-12 text-center">
+  <p>© <span id="year-shop"></span> Super Bazar Jammu — All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year-shop").textContent = new Date().getFullYear();
+function getCart(){return JSON.parse(localStorage.getItem("cart"))||[];}
+function saveCart(cart){localStorage.setItem("cart",JSON.stringify(cart));}
+function updateCartCount(){document.getElementById("cart-count").textContent=getCart().reduce((sum,i)=>sum+i.qty,0);}
+updateCartCount();
+
+const toast=document.getElementById("toast");
+document.querySelectorAll(".add-to-cart").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const name=btn.dataset.name;
+    const price=parseInt(btn.dataset.price);
+    let cart=getCart();
+    let existing=cart.find(i=>i.name===name);
+    if(existing) existing.qty+=1; else cart.push({name,price,qty:1});
+    saveCart(cart);
+    updateCartCount();
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),1500);
+  });
+});
+</script>
+</body>
+</html>
